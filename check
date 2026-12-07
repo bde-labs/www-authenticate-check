@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover
+python3 -B - <<'PY'
+import subprocess
+import sys
+from tests.examples import SAMPLES
+for filename in ('rfc-two-challenge.txt', 'bare-bearer.txt'):
+    sample = next(item for item in SAMPLES if item[0] == filename)
+    result = subprocess.run([sys.executable, '-B', '-m', 'www_authenticate_check', '--file', 'samples/' + filename], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if result.returncode != sample[2] or result.stdout != sample[3] or result.stderr:
+        raise SystemExit('Example mismatch: ' + filename)
+    print(sample[3], end='')
+PY
