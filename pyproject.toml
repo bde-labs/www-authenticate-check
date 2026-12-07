@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "www-authenticate-check"
+version = "0.1.0"
+description = "Show each challenge in a saved WWW-Authenticate or Proxy-Authenticate field, and where a substring read would pick the wrong value."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["http", "www-authenticate", "bearer", "basic", "rfc9110", "oauth", "challenge"]
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/www-authenticate-check"
+Issues = "https://github.com/bde-labs/www-authenticate-check/issues"
+
+[project.scripts]
+www-authenticate-check = "www_authenticate_check.cli:main"
+
+[tool.setuptools]
+packages = ["www_authenticate_check"]
